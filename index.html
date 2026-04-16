@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulário de Lançamento — ADV-Web Cálculo Trabalhista</title>
+  <style>
+    /* Reset e base */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #303030;
+      font-size: 13px;
+    }
+
+    /* Form container */
+    .calc-form {
+      display: block;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    h2, h3, h4 { margin: 8px 0; color: #1a1a1a; }
+    h2 { font-size: 18px; border-bottom: 2px solid #3182ce; padding-bottom: 8px; margin-bottom: 16px; }
+    h3 { font-size: 14px; color: #444; margin-top: 16px; }
+    h4 { font-size: 13px; color: #555; }
+
+    /* Details/Summary */
+    details {
+      border: 1px solid #d8d8d8;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: #fff;
+    }
+    details[open] { background: #fafafa; }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 0;
+      color: #2c5282;
+    }
+    summary:hover { color: #3182ce; }
+
+    /* Grid system */
+    .grid { display: grid; gap: 10px; margin: 8px 0; }
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .full-row { grid-column: 1 / -1; }
+
+    /* Labels e inputs */
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: #303030;
+      font-weight: 500;
+    }
+    input, select, textarea {
+      font-size: 13px;
+      padding: 6px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #3182ce;
+      box-shadow: 0 0 0 2px rgba(49,130,206,0.2);
+    }
+    select { cursor: pointer; }
+
+    /* Nested sections */
+    .nested {
+      border-left: 3px solid #e2e8f0;
+      padding-left: 12px;
+      margin-left: 4px;
+    }
+
+    /* Cards */
+    .card {
+      border: 1px solid #efefef;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fcfcfc;
+    }
+
+    /* Item rows (arrays) */
+    .item-row {
+      align-items: end;
+      border: 1px dashed #d4d4d4;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: #fefefe;
+    }
+
+    /* Array blocks */
+    .array-block {
+      border-top: 1px solid #e5e5e5;
+      margin-top: 12px;
+      padding-top: 12px;
+    }
+
+    /* Jornada rows */
+    .jornada-row {
+      border: 1px dashed #ddd;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fafbfc;
+    }
+    .row-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 6px;
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* Inline flag */
+    .inline-flag {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      padding: 8px 12px;
+      background: #f0f4f8;
+      border-radius: 6px;
+    }
+    .inline-flag select { min-width: 120px; }
+
+    /* Subitem rows */
+    .subitem-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .subitem-row input { flex: 1; }
+
+    /* Buttons */
+    button {
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #3182ce;
+      color: #fff;
+      border: 1px solid #2b6cb0;
+    }
+    .btn-primary:hover { background: #2c5282; }
+    .btn-secondary {
+      background: #fff;
+      color: #333;
+      border: 1px solid #ccc;
+    }
+    .btn-secondary:hover { background: #f5f5f5; }
+    .btn-success {
+      background: #38a169;
+      color: #fff;
+      border: 1px solid #2f855a;
+    }
+    .btn-success:hover { background: #2f855a; }
+    .btn-danger {
+      background: #e53e3e;
+      color: #fff;
+      border: 1px solid #c53030;
+      padding: 4px 10px;
+      font-size: 11px;
+    }
+    .btn-danger:hover { background: #c53030; }
+
+    /* Actions bar */
+    .actions {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px solid #e2e8f0;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .cols-4 { grid-template-columns: repeat(2, 1fr); }
+      .cols-6 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .cols-2, .cols-3, .cols-4, .cols-6 { grid-template-columns: 1fr; }
+      body { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+<form id="calcForm" class="calc-form">
+  <h2>Formulário de Lançamento — ADV-Web Cálculo Trabalhista</h2>
+
+  <!-- ========== IDENTIFICAÇÃO E PARTES ========== -->
+  <details open>
+    <summary>Identificação e partes</summary>
+
+    <section class="grid cols-4">
+      <label>Processo <input name="Identificacao.Processo_Numero"></label>
+      <label>Dígito <input name="Identificacao.Digito"></label>
+      <label>Ano <input name="Identificacao.Ano"></label>
+      <label>Tribunal <input name="Identificacao.Tribunal"></label>
+      <label>Vara <input name="Identificacao.Vara"></label>
+      <label>Autuado em <input name="Identificacao.Processo_Autuado_em" placeholder="ddMMyyyy"></label>
+      <label>Valor da causa <input name="Identificacao.Valor_da_Causa"></label>
+    </section>
+
+    <h3>Reclamante</h3>
+    <section class="grid cols-3">
+      <label>Nome <input name="Reclamante.Nome"></label>
+      <label>Documento fiscal <input name="Reclamante.Documento_Fiscal_Numero"></label>
+      <label>Documento previdenciário <input name="Reclamante.Documento_Previdenciario_Numero"></label>
+    </section>
+    <div class="nested grid cols-3">
+      <label>Advogado — nome <input name="Reclamante.Advogado.Nome"></label>
+      <label>OAB <input name="Reclamante.Advogado.OAB"></label>
+      <label>Documento fiscal <input name="Reclamante.Advogado.Documento_Fiscal_Numero"></label>
+    </div>
+
+    <h3>Reclamado</h3>
+    <section class="grid cols-3">
+      <label>Nome <input name="Reclamado.Nome"></label>
+      <label>Documento fiscal <input name="Reclamado.Documento_Fiscal_Numero"></label>
+      <label>Documento previdenciário <input name="Reclamado.Documento_Previdenciario_Numero"></label>
+    </section>
+    <div class="nested grid cols-3">
+      <label>Advogado — nome <input name="Reclamado.Advogado.Nome"></label>
+      <label>OAB <input name="Reclamado.Advogado.OAB"></label>
+      <label>Documento fiscal <input name="Reclamado.Advogado.Documento_Fiscal_Numero"></label>
+    </div>
+  </details>
+
+  <!-- ========== PARÂMETROS E EXCEÇÕES ========== -->
+  <details open>
+    <summary>Parâmetros e exceções</summary>
+    <section class="grid cols-4">
+      <label>Estado
+        <select name="Parametros.Estado">
+          <option value="AC">AC — Acre</option>
+          <option value="AL">AL — Alagoas</option>
+          <option value="AP">AP — Amapá</option>
+          <option value="AM">AM — Amazonas</option>
+          <option value="BA">BA — Bahia</option>
+          <option value="CE">CE — Ceará</option>
+          <option value="DF">DF — Distrito Federal</option>
+          <option value="ES">ES — Espírito Santo</option>
+          <option value="GO" selected>GO — Goiás</option>
+          <option value="MA">MA — Maranhão</option>
+          <option value="MT">MT — Mato Grosso</option>
+          <option value="MS">MS — Mato Grosso do Sul</option>
+          <option value="MG">MG — Minas Gerais</option>
+          <option value="PA">PA — Pará</option>
+          <option value="PB">PB — Paraíba</option>
+          <option value="PR">PR — Paraná</option>
+          <option value="PE">PE — Pernambuco</option>
+          <option value="PI">PI — Piauí</option>
+          <option value="RJ">RJ — Rio de Janeiro</option>
+          <option value="RN">RN — Rio Grande do Norte</option>
+          <option value="RS">RS — Rio Grande do Sul</option>
+          <option value="RO">RO — Rondônia</option>
+          <option value="RR">RR — Roraima</option>
+          <option value="SC">SC — Santa Catarina</option>
+          <option value="SP">SP — São Paulo</option>
+          <option value="SE">SE — Sergipe</option>
+          <option value="TO">TO — Tocantins</option>
+        </select>
+      </label>
+      <label>Município <input name="Parametros.Municipio"></label>
+      <label>Admissão <input name="Parametros.Admissao" placeholder="ddMMyyyy"></label>
+      <label>Demissão <input name="Parametros.Demissao" placeholder="ddMMyyyy"></label>
+      <label>Ajuizamento <input name="Parametros.Ajuizamento" placeholder="ddMMyyyy"></label>
+      <label>Data inicial <input name="Parametros.Data_Inicial" placeholder="ddMMyyyy"></label>
+      <label>Data final <input name="Parametros.Data_Final" placeholder="ddMMyyyy"></label>
+      <label>Regime
+        <select name="Parametros.Regime_Trabalho">
+          <option value="INTERMITENTE">Trabalho intermitente</option>
+          <option value="INTEGRAL" selected>Tempo integral</option>
+          <option value="PARCIAL">Tempo parcial</option>
+        </select>
+      </label>
+      <label>Prazo aviso prévio
+        <select name="Parametros.Prazo_Aviso_Previo">
+          <option value="NAO_APURAR">Não apurar</option>
+          <option value="APURACAO_CALCULADA" selected>Calculado</option>
+          <option value="APURACAO_INFORMADA">Informado</option>
+        </select>
+      </label>
+      <label>Maior remuneração <input name="Parametros.Maior_Remuneracao"></label>
+      <label>Última remuneração <input name="Parametros.Ultima_Remuneracao"></label>
+      <label>Carga horária semanal <input name="Parametros.Carga_Horaria_Padrao_Semanal" value="44,00"></label>
+      <label>Carga horária mensal <input name="Parametros.Carga_Horaria_Padrao_Mensal" value="220,00"></label>
+      <label>Divisor HE <input name="Parametros.Divisor_Horas_Extras" value="220,00"></label>
+      <label>Aplicar prescrição
+        <select name="Parametros.Aplicar_Prescricao">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Projetar aviso indenizado
+        <select name="Parametros.Projetar_Aviso_Indenizado">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Limitar avos período
+        <select name="Parametros.Limitar_Avos_Periodo">
+          <option value="SIM">Sim</option>
+          <option value="NAO" selected>Não</option>
+        </select>
+      </label>
+      <label>Zerar valor negativo
+        <select name="Parametros.Zerar_Valor_Negativo">
+          <option value="SIM">Sim</option>
+          <option value="NAO" selected>Não</option>
+        </select>
+      </label>
+      <label>Feriados estaduais
+        <select name="Parametros.Considerar_Feriados_Estaduais">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Feriados municipais
+        <select name="Parametros.Considerar_Feriados_Municipais">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Sábado dia útil
+        <select name="Parametros.Sabado_Dia_Util">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="array-block">
+      <h3>Exceção — carga horária</h3>
+      <div class="grid cols-4">
+        <label>Início <input name="Excecoes.CargaHoraria.Inicio" placeholder="ddMMyyyy"></label>
+        <label>Fim <input name="Excecoes.CargaHoraria.Fim" placeholder="ddMMyyyy"></label>
+        <label>Valor <input name="Excecoes.CargaHoraria.Valor"></label>
+      </div>
+      <h3>Exceção — sábado</h3>
+      <div class="grid cols-4">
+        <label>Início <input name="Excecoes.Sabado.Inicio" placeholder="ddMMyyyy"></label>
+        <label>Fim <input name="Excecoes.Sabado.Fim" placeholder="ddMMyyyy"></label>
+      </div>
+    </div>
+  </details>
+
+  <!-- ========== HISTÓRICO SALARIAL ========== -->
+  <details open>
+    <summary>Histórico salarial</summary>
+    <section class="grid cols-4">
+      <label>Nome <input name="Historico_Salarial.Nome"></label>
+      <label>Tipo valor
+        <select name="Historico_Salarial.Tipo_Valor">
+          <option value="INFORMADO" selected>Informado</option>
+          <option value="CALCULADO">Calculado</option>
+        </select>
+      </label>
+      <label>Parcela
+        <select name="Historico_Salarial.Parcela">
+          <option value="FIXA">Fixa</option>
+          <option value="VARIAVEL" selected>Variável</option>
+        </select>
+      </label>
+      <label>Valor <input name="Historico_Salarial.Valor"></label>
+      <label>Incidência FGTS
+        <select name="Historico_Salarial.Incidencia_FGTS">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Proporcionalizar FGTS
+        <select name="Historico_Salarial.Proporcionalizar_FGTS">
+          <option value="SIM">Sim</option>
+          <option value="NAO" selected>Não</option>
+        </select>
+      </label>
+      <label>Incidência CS
+        <select name="Historico_Salarial.Incidencia_Contribuicao_Social">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Proporcionalizar CS
+        <select name="Historico_Salarial.Proporcionalizar_Contribuicao_Social">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>FGTS recolhido
+        <select name="Historico_Salarial.FGTS_Recolhido">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>CS recolhida
+        <select name="Historico_Salarial.Contribuicao_Social_Recolhida">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Categoria <input name="Historico_Salarial.Categoria"></label>
+      <label>Quantidade <input name="Historico_Salarial.Quantidade"></label>
+      <label>Base referência <input name="Historico_Salarial.Base_Referencia"></label>
+    </section>
+  </details>
+
+  <!-- ========== CARTÃO DE PONTO ========== -->
+  <details>
+    <summary>Cartão de ponto</summary>
+
+    <div class="inline-flag">
+      <span>Habilitar cartão de ponto</span>
+      <select name="Flag_Cartao_Ponto">
+        <option value="SIM" selected>Sim</option>
+        <option value="NAO">Não</option>
+      </select>
+    </div>
+
+    <h3>Critérios de apuração</h3>
+    <section class="grid cols-4">
+      <label>Data inicial <input name="Cartao_Ponto.Criterios_Apuracao.Data_Inicial" placeholder="ddMMyyyy"></label>
+      <label>Data final <input name="Cartao_Ponto.Criterios_Apuracao.Data_Final" placeholder="ddMMyyyy"></label>
+      <label>Forma de apuração
+        <select name="Cartao_Ponto.Criterios_Apuracao.Forma_Apuracao">
+          <option value="NAO_APURAR_HORAS_EXTRAS">Não apurar HE</option>
+          <option value="HORAS_EXTRAS_EXCEDENTES_JORNADA_DIARIA">HE excedentes — jornada diária</option>
+          <option value="HORAS_EXTRAS_CRITERIO_MAIS_FAVORAVEL">HE — critério mais favorável</option>
+          <option value="HORAS_EXTRAS_SUMULA_85_TST">HE — Súmula 85/TST</option>
+          <option value="APURAR_PRIMEIRAS_HORAS_EXTRAS_EM_SEPARADO">Primeiras HE em separado</option>
+          <option value="HORAS_EXTRAS_EXCEDENTES_JORNADA_SEMANAL" selected>HE excedentes — jornada semanal</option>
+          <option value="HORAS_EXTRAS_EXCEDENTES_JORNADA_MENSAL">HE excedentes — jornada mensal</option>
+        </select>
+      </label>
+      <label>Considerar feriados
+        <select name="Cartao_Ponto.Criterios_Apuracao.Considerar_Feriados">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Extras feriados separado
+        <select name="Cartao_Ponto.Criterios_Apuracao.Extras_Feriados_Separado">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Extras domingos separado
+        <select name="Cartao_Ponto.Criterios_Apuracao.Extras_Domingos_Separado">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Tolerância por turno <input name="Cartao_Ponto.Criterios_Apuracao.Tolerancia_Por_Turno" value="00:00"></label>
+      <label>Tolerância por dia <input name="Cartao_Ponto.Criterios_Apuracao.Tolerancia_Por_Dia" value="00:00"></label>
+    </section>
+
+    <h3>Jornada de trabalho padrão</h3>
+    <section class="grid cols-4">
+      <label>Segunda <input name="Cartao_Ponto.Jornada_Trabalho_Padrao.Jornada_Diaria_Segunda" placeholder="HH:MM"></label>
+      <label>Terça <input name="Cartao_Ponto.Jornada_Trabalho_Padrao.Jornada_Diaria_Terca" placeholder="HH:MM"></label>
+      <label>Quarta <input name="Cartao_Ponto.Jornada_Trabalho_Padrao.Jornada_Diaria_Quarta" placeholder="HH:MM"></label>
+      <label>Quinta <input name="Cartao_Ponto.Jornada_Trabalho_Padrao.Jornada_Diaria_Quinta" placeholder="HH:MM"></label>
+      <label>Sexta <input name="Cartao_Ponto.Jornada_Trabalho_Padrao.Jornada_Diaria_Sexta" placeholder="HH:MM"></label>
+      <label>Sábado <input name="Cartao_Ponto.Jornada_Trabalho_Padrao.Jornada_Diaria_Sabado" placeholder="HH:MM"></label>
+      <label>Domingo <input name="Cartao_Ponto.Jornada_Trabalho_Padrao.Jornada_Diaria_Domingo" placeholder="HH:MM"></label>
+      <label>Jornada semanal <input name="Cartao_Ponto.Jornada_Trabalho_Padrao.Jornada_Semanal" placeholder="HH:MM"></label>
+      <label>Jornada mensal média <input name="Cartao_Ponto.Jornada_Trabalho_Padrao.Jornada_Mensal_Media" placeholder="HH:MM"></label>
+    </section>
+
+    <h3>Horário noturno</h3>
+    <section class="grid cols-4">
+      <label>Tipo horário noturno
+        <select name="Cartao_Ponto.Horario_Noturno.Tipo_Horario_Noturno">
+          <option value="ATIVIDADE_AGRICOLA_21_05">Agrícola (21h às 5h)</option>
+          <option value="ATIVIDADE_PECUARIA_20_04">Pecuária (20h às 4h)</option>
+          <option value="ATIVIDADE_URBANA_22_05" selected>Urbana (22h às 5h)</option>
+        </select>
+      </label>
+      <label>Apurar horas noturnas
+        <select name="Cartao_Ponto.Horario_Noturno.Apurar_Horas_Noturnas">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Apurar HE noturnas
+        <select name="Cartao_Ponto.Horario_Noturno.Apurar_Horas_Extras_Noturnas">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Redução ficta hora noturna
+        <select name="Cartao_Ponto.Horario_Noturno.Considerar_Reducao_Ficta_Hora_Noturna">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Horário prorrogado Súmula 60
+        <select name="Cartao_Ponto.Horario_Noturno.Horario_Prorrogado_Sumula_60">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Forçar prorrogação
+        <select name="Cartao_Ponto.Horario_Noturno.Forcar_Prorrogacao">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+    </section>
+
+    <h3>Preenchimento de jornadas</h3>
+    <div class="grid cols-3">
+      <label>Tipo de preenchimento
+        <select name="Cartao_Ponto.Preenchimento_Jornadas.Tipo">
+          <option value="LIVRE">Livre</option>
+          <option value="PROGRAMACAO_SEMANAL" selected>Programação semanal</option>
+          <option value="ESCALA">Escala</option>
+        </select>
+      </label>
+    </div>
+
+    <h4>Programação semanal</h4>
+    <div id="programacao-semanal-container"></div>
+  </details>
+
+  <!-- ========== VERBAS ========== -->
+  <details>
+    <summary>Verbas</summary>
+    <div class="inline-flag">
+      <span>Verbas manuais</span>
+      <select name="Verbas.Manual_Flag">
+        <option value="SIM">Sim</option>
+        <option value="NAO" selected>Não</option>
+      </select>
+      <span style="margin-left:20px">Regeração</span>
+      <select name="Verbas.Regeracao_Tipo">
+        <option value="MANTER" selected>Manter</option>
+        <option value="SOBRESCREVER">Sobrescrever</option>
+      </select>
+      <span style="margin-left:20px">Flag FGTS</span>
+      <select name="Verbas.Flag_Fgts">
+        <option value="SIM" selected>Sim</option>
+        <option value="NAO">Não</option>
+      </select>
+    </div>
+
+    <h3>Verbas expresso — Principais</h3>
+    <div id="verbas-expresso-container"></div>
+  </details>
+
+  <!-- ========== FGTS ========== -->
+  <details>
+    <summary>FGTS</summary>
+    <section class="grid cols-4">
+      <label>Ocorrências
+        <select name="FGTS.Ocorrencias">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Destino
+        <select name="FGTS.Destino">
+          <option value="PAGAR" selected>Pagar</option>
+          <option value="RECOLHER">Recolher</option>
+        </select>
+      </label>
+      <label>Compor principal
+        <select name="FGTS.Compor_Principal">
+          <option value="SIM">Sim</option>
+          <option value="NAO" selected>Não</option>
+        </select>
+      </label>
+      <label>Multa
+        <select name="FGTS.Multa">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Tipo valor multa
+        <select name="FGTS.Tipo_Valor_Multa">
+          <option value="CALCULADA" selected>Calculada</option>
+          <option value="INFORMADA">Informada</option>
+        </select>
+      </label>
+      <label>Valor informado multa <input name="FGTS.Valor_Informado_Multa"></label>
+      <label>Percentual multa
+        <select name="FGTS.Percentual_Multa">
+          <option value="VINTE_POR_CENTO">20%</option>
+          <option value="QUARENTA_POR_CENTO" selected>40%</option>
+        </select>
+      </label>
+      <label>Incidência FGTS
+        <select name="FGTS.Incidencia_Fgts">
+          <option value="SOBRE_O_TOTAL_DEVIDO">Sobre o total devido</option>
+          <option value="SOBRE_DEPOSITADO_SACADO" selected>Sobre saldo e/ou saque</option>
+          <option value="SOBRE_DIFERENCA">Sobre diferença</option>
+          <option value="SOBRE_TOTAL_DEVIDO_MAIS_SAQUE_E_OU_SALDO">Sobre devido + saldo e/ou saque</option>
+          <option value="SOBRE_TOTAL_DEVIDO_MENOS_SAQUE_E_OU_SALDO">Sobre devido − saldo e/ou saque</option>
+        </select>
+      </label>
+      <label>Excluir aviso da multa
+        <select name="FGTS.Excluir_Aviso_Da_Multa">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Multa art. 467
+        <select name="FGTS.Multa_Artigo_467">
+          <option value="SIM">Sim</option>
+          <option value="NAO" selected>Não</option>
+        </select>
+      </label>
+      <label>LC 110/10%
+        <select name="FGTS.LC_110_10">
+          <option value="SIM">Sim</option>
+          <option value="NAO" selected>Não</option>
+        </select>
+      </label>
+      <label>LC 110/5%
+        <select name="FGTS.LC_110_05">
+          <option value="SIM">Sim</option>
+          <option value="NAO" selected>Não</option>
+        </select>
+      </label>
+      <label>Pensão alimentícia
+        <select name="FGTS.Pensao_Alimenticia">
+          <option value="SIM">Sim</option>
+          <option value="NAO" selected>Não</option>
+        </select>
+      </label>
+      <label>Alíquota
+        <select name="FGTS.Aliquota">
+          <option value="DOIS_POR_CENTO">2%</option>
+          <option value="OITO_POR_CENTO" selected>8%</option>
+        </select>
+      </label>
+      <label>Deduzir do FGTS
+        <select name="FGTS.Deduzir_Do_FGTS">
+          <option value="SIM">Sim</option>
+          <option value="NAO" selected>Não</option>
+        </select>
+      </label>
+    </section>
+
+    <h3>Saldo ou saque</h3>
+    <div id="fgts-saldo-saque-container"></div>
+  </details>
+
+  <!-- ========== HONORÁRIOS ========== -->
+  <details>
+    <summary>Honorários</summary>
+    <div class="inline-flag">
+      <span>Habilitar honorários</span>
+      <select name="Flag_Honorarios">
+        <option value="SIM">Sim</option>
+        <option value="NAO" selected>Não</option>
+      </select>
+    </div>
+    <section class="grid cols-4">
+      <label>Tipo
+        <select name="Honorarios.Tipo_Honorario">
+          <option value="ADVOCATICIOS" selected>Advocatícios</option>
+          <option value="ASSISTENCIAIS">Assistenciais</option>
+          <option value="CONTRATUAIS">Contratuais</option>
+          <option value="PERICIAIS_CONTADOR">Periciais — contador</option>
+          <option value="PERICIAIS_MEDICO">Periciais — médico</option>
+          <option value="SUCUMBENCIAIS">Sucumbenciais</option>
+          <option value="LEILOEIRO">Leiloeiro</option>
+        </select>
+      </label>
+      <label>Descrição <input name="Honorarios.Descricao"></label>
+      <label>Devedor
+        <select name="Honorarios.Tipo_Devedor">
+          <option value="RECLAMANTE" selected>Reclamante</option>
+          <option value="RECLAMADO">Reclamado</option>
+        </select>
+      </label>
+      <label>Cobrança reclamante
+        <select name="Honorarios.Tipo_Cobranca_Reclamante">
+          <option value="DESCONTAR_CREDITO">Descontar dos créditos</option>
+          <option value="COBRAR" selected>Cobrar do reclamante</option>
+        </select>
+      </label>
+      <label>Tipo valor
+        <select name="Honorarios.Tipo_Valor">
+          <option value="INFORMADO">Informado</option>
+          <option value="CALCULADO" selected>Calculado</option>
+        </select>
+      </label>
+      <label>Alíquota (%) <input name="Honorarios.Calculado.Aliquota"></label>
+      <label>Base para apuração
+        <select name="Honorarios.Calculado.Base_Para_Apuracao">
+          <option value="BRUTO" selected>Bruto</option>
+          <option value="BRUTO_MENOS_CONTRIBUICAO_SOCIAL">Bruto (−) CS</option>
+          <option value="BRUTO_MENOS_CONTRIBUICAO_SOCIAL_MENOS_PREVIDENCIA_PRIVADA">Bruto (−) CS (−) PP</option>
+        </select>
+      </label>
+      <label>Apurar IRRF
+        <select name="Honorarios.Apurar_IRRF">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>IRRF sobre juros
+        <select name="Honorarios.Apurar_IRRF_Sobre_Juros">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Tipo imposto renda
+        <select name="Honorarios.Tipo_Imposto_Renda">
+          <option value="PESSOA_FISICA" selected>IRPF</option>
+          <option value="PESSOA_JURIDICA">IRPJ</option>
+        </select>
+      </label>
+    </section>
+
+    <h4>Valor informado</h4>
+    <section class="nested grid cols-4">
+      <label>Data vencimento <input name="Honorarios.Informado.Data_Vencimento" placeholder="ddMMyyyy"></label>
+      <label>Valor <input name="Honorarios.Informado.Valor"></label>
+      <label>Tipo índice correção
+        <select name="Honorarios.Informado.Tipo_Indice_Correcao">
+          <option value="UTILIZAR_INDICE_TRABALHISTA" selected>Utilizar índice trabalhista</option>
+          <option value="UTILIZAR_OUTRO_INDICE">Utilizar outro índice</option>
+        </select>
+      </label>
+      <label>Outro índice <input name="Honorarios.Informado.Outro_Indice_Correcao"></label>
+      <label>Aplicar juros
+        <select name="Honorarios.Informado.Aplicar_Juros">
+          <option value="SIM">Sim</option>
+          <option value="NAO" selected>Não</option>
+        </select>
+      </label>
+      <label>Juros a partir de <input name="Honorarios.Informado.Juros_A_Partir_De" placeholder="ddMMyyyy"></label>
+    </section>
+
+    <h4>Credor</h4>
+    <section class="nested grid cols-4">
+      <label>CPF <input name="Honorarios.Credor.Credor_CPF"></label>
+      <label>Nome completo <input name="Honorarios.Credor.Nome_Completo"></label>
+      <label>Tipo documento fiscal <input name="Honorarios.Credor.Tipo_Documento_Fiscal"></label>
+      <label>Número documento fiscal <input name="Honorarios.Credor.Numero_Documento_Fiscal"></label>
+    </section>
+  </details>
+
+  <!-- ========== CORREÇÃO / JUROS / MULTA ========== -->
+  <details>
+    <summary>Correção, juros e multa</summary>
+    <div class="inline-flag">
+      <span>Habilitar</span>
+      <select name="Correcao_Juros_Multa_Menu">
+        <option value="SIM">Sim</option>
+        <option value="NAO" selected>Não</option>
+      </select>
+    </div>
+
+    <h3>Dados gerais</h3>
+    <section class="grid cols-4">
+      <label>Índice trabalhista
+        <select name="Correcao_Juros_Multa.Dados_Gerais.Indice_Trabalhista">
+          <option value="TUACDT">TUACDT</option>
+          <option value="TR">TR</option>
+          <option value="IGPM">IGP-M</option>
+          <option value="INPC">INPC</option>
+          <option value="IPCA">IPCA</option>
+          <option value="IPCAE" selected>IPCA-E</option>
+          <option value="SELIC">SELIC</option>
+          <option value="SEM_CORRECAO">Sem correção</option>
+        </select>
+      </label>
+      <label>Combinar outro índice
+        <select name="Correcao_Juros_Multa.Dados_Gerais.Combinar_Outro_Indice">
+          <option value="SIM">Sim</option>
+          <option value="NAO" selected>Não</option>
+        </select>
+      </label>
+      <label>Ignorar taxa negativa
+        <select name="Correcao_Juros_Multa.Dados_Gerais.Ignorar_Taxa_Negativa">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Aplicar juros pré-judicial
+        <select name="Correcao_Juros_Multa.Dados_Gerais.Aplicar_Juros_Pre_Judicial">
+          <option value="SIM" selected>Sim</option>
+          <option value="NAO">Não</option>
+        </select>
+      </label>
+      <label>Tabela juros
+        <select name="Correcao_Juros_Multa.Dados_Gerais.Tabela_Juros">
+          <option value="JUROS_PADRAO">Juros padrão</option>
+          <option value="JUROS_POUPANCA">Juros poupança</option>
+          <option value="FAZENDA_PUBLICA">Fazenda pública</option>
+          <option value="JUROS_MEIO_PORCENTO">0,5% a.m.</option>
+          <option value="JUROS_UM_PORCENTO">1,0% a.m.</option>
+          <option value="SELIC">SELIC</option>
+          <option value="TRD_SIMPLES" selected>TRD simples</option>
+          <option value="TRD_COMPOSTOS">TRD compostos</option>
+          <option value="TAXA_LEGAL">Taxa legal</option>
+          <option value="SEM_JUROS">Sem juros</option>
+        </select>
+      </label>
+      <label>Combinar outra tabela juros
+        <select name="Correcao_Juros_Multa.Dados_Gerais.Combinar_Outra_Tabela_Juros">
+          <option value="SIM">Sim</option>
+          <option value="NAO" selected>Não</option>
+        </select>
+      </label>
+    </section>
+
+    <h3>Dados específicos</h3>
+    <section class="grid cols-4">
+      <label>Base juros verbas
+        <select name="Correcao_Juros_Multa.Dados_Especificos.Base_Juros_Verbas">
+          <option value="VERBAS" selected>Verbas</option>
+          <option value="VERBA_INSS">Verba (−) CS</option>
+          <option value="VERBA_INSS_PP">Verba (−) CS (−) PP</option>
+        </select>
+      </label>
+      <label>FGTS — índice correção
+        <select name="Correcao_Juros_Multa.Dados_Especificos.FGTS.Indice_Correcao">
+          <option value="UTILIZAR_INDICE_TRABALHISTA" selected>Índice trabalhista</option>
+          <option value="UTILIZAR_INDICE_JAM">Índice JAM</option>
+          <option value="UTILIZAR_INDICE_JAM_E_TRABALHISTA">JAM e trabalhista</option>
+        </select>
+      </label>
+    </section>
+  </details>
+
+  <!-- ========== MULTAS E INDENIZAÇÕES ========== -->
+  <details>
+    <summary>Multas e indenizações</summary>
+    <div class="inline-flag">
+      <span>Habilitar</span>
+      <select name="Flag_Multas_Indenizacoes_Menu">
+        <option value="SIM" selected>Sim</option>
+        <option value="NAO">Não</option>
+      </select>
+    </div>
+    <section class="grid cols-4">
+      <label>Descrição <input name="Multas_Indenizacoes.Descricao"></label>
+      <label>Credor/devedor
+        <select name="Multas_Indenizacoes.Credor_Devedor">
+          <option value="RECLAMANTE_RECLAMADO" selected>Reclamante / reclamado</option>
+          <option value="RECLAMANTE">Reclamante</option>
+          <option value="RECLAMADO">Reclamado</option>
+        </select>
+      </label>
+      <label>Tipo valor
+        <select name="Multas_Indenizacoes.Tipo_Valor">
+          <option value="CALCULADO" selected>Calculado</option>
+          <option value="INFORMADO">Informado</option>
+        </select>
+      </label>
+      <label>Base
+        <select name="Multas_Indenizacoes.Calculado.Base">
+          <option value="PRINCIPAL" selected>Principal</option>
+          <option value="PRINCIPAL_MENOS_CONTRIBUICAO_SOCIAL">Principal (−) CS</option>
+          <option value="VALOR_CAUSA">Valor da causa</option>
+          <option value="BRUTO">Bruto</option>
+          <option value="LIQUIDO">Líquido</option>
+        </select>
+      </label>
+      <label>Alíquota (%) <input name="Multas_Indenizacoes.Calculado.Aliquota"></label>
+    </section>
+  </details>
+
+  <!-- ========== FINALIZAÇÃO ========== -->
+  <details open>
+    <summary>Finalização</summary>
+    <section class="grid cols-4">
+      <label>Data de liquidação <input name="Finalizacao.Liquidacao.Data_de_Liquidacao" placeholder="ddMMyyyy"></label>
+      <label>Índices acumulados
+        <select name="Finalizacao.Liquidacao.Indices_Acumulados">
+          <option value="MES_SUBSEQUENTE_AO_VENCIMENTO" selected>Mês subsequente ao vencimento</option>
+          <option value="MES_DO_VENCIMENTO">Mês do vencimento</option>
+          <option value="MES_SUBSEQUENTE_E_MES_DO_VENCIMENTO">Subsequente (mensais) / vencimento (anuais)</option>
+        </select>
+      </label>
+      <label>Formato saída
+        <select name="Finalizacao.Relatorio.Formato_Saida">
+          <option value="PDF" selected>PDF</option>
+          <option value="HTML">HTML</option>
+          <option value="XLS">Excel (XLS)</option>
+        </select>
+      </label>
+    </section>
+  </details>
+
+  <!-- ========== AÇÕES ========== -->
+  <div class="actions">
+    <button type="button" id="btn-serialize" class="btn-primary">Gerar JSON</button>
+    <button type="button" id="btn-download" class="btn-success">Baixar JSON</button>
+    <button type="reset" class="btn-secondary">Limpar formulário</button>
+  </div>
+</form>
+
+<script>
+(function() {
+  // Dias da semana para programação semanal
+  var diasSemana = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
+  var horariosCampos = ['Entrada1', 'Saida1', 'Entrada2', 'Saida2', 'Entrada3', 'Saida3'];
+
+  // Renderiza programação semanal
+  function renderProgramacaoSemanal() {
+    var container = document.getElementById('programacao-semanal-container');
+    container.innerHTML = '';
+    diasSemana.forEach(function(dia, idx) {
+      var row = document.createElement('div');
+      row.className = 'jornada-row';
+      var tag = document.createElement('span');
+      tag.className = 'row-tag';
+      tag.textContent = dia;
+      row.appendChild(tag);
+      var grid = document.createElement('div');
+      grid.className = 'grid cols-6';
+      horariosCampos.forEach(function(campo) {
+        var label = document.createElement('label');
+        label.textContent = campo.replace(/(\d)/, ' $1');
+        var input = document.createElement('input');
+        input.name = 'Cartao_Ponto.Preenchimento_Jornadas.Programacao_Semanal.' + idx + '.' + campo;
+        input.placeholder = 'HH:MM';
+        label.appendChild(input);
+        grid.appendChild(label);
+      });
+      row.appendChild(grid);
+      container.appendChild(row);
+    });
+  }
+
+  // Renderiza verbas expresso
+  function renderVerbasExpresso() {
+    var container = document.getElementById('verbas-expresso-container');
+    container.innerHTML = '';
+    var row = document.createElement('div');
+    row.className = 'item-row grid cols-4';
+    row.innerHTML = [
+      '<label>Nome <input name="Verbas.Expresso.Verbas_Principais.0.Nome"></label>',
+      '<label>Valor E1 <input name="Verbas.Expresso.Verbas_Principais.0.E1.Valor"></label>',
+      '<label>Tipo base<select name="Verbas.Expresso.Verbas_Principais.0.E1.Tipo_Da_Base_Tabelada"><option value="HISTORICO_SALARIAL" selected>Histórico salarial</option><option value="VERBA">Verba</option></select></label>',
+      '<label>Verba reflexa<select name="Verbas.Expresso.Verbas_Principais.0.Verba_Reflexa"><option value="SIM">Sim</option><option value="NAO" selected>Não</option></select></label>'
+    ].join('');
+    container.appendChild(row);
+  }
+
+  // Renderiza FGTS saldo/saque
+  function renderFgtsSaldoSaque() {
+    var container = document.getElementById('fgts-saldo-saque-container');
+    container.innerHTML = '';
+    var row = document.createElement('div');
+    row.className = 'item-row grid cols-3';
+    row.innerHTML = [
+      '<label>Data <input name="FGTS.Saldo_Ou_Saque.0.Data" placeholder="ddMMyyyy"></label>',
+      '<label>Valor <input name="FGTS.Saldo_Ou_Saque.0.Valor"></label>'
+    ].join('');
+    container.appendChild(row);
+  }
+
+  // Serializa formulário para objeto JSON
+  function buildFromForm() {
+    var form = document.getElementById('calcForm');
+    var data = {};
+    var inputs = form.querySelectorAll('input[name], select[name], textarea[name]');
+    inputs.forEach(function(el) {
+      var tokens = el.name.split('.');
+      setDeep(data, tokens, el.value);
+    });
+    return data;
+  }
+
+  function setDeep(obj, tokens, val) {
+    var cur = obj;
+    for (var t = 0; t < tokens.length; t++) {
+      var tk = tokens[t];
+      var isNum = String(Number(tk)) === tk;
+      if (t === tokens.length - 1) {
+        if (isNum) cur[Number(tk)] = val;
+        else cur[tk] = val;
+      } else {
+        var nextTk = tokens[t + 1];
+        var nextIsNum = String(Number(nextTk)) === nextTk;
+        if (isNum) {
+          var idx = Number(tk);
+          if (!cur[idx]) cur[idx] = nextIsNum ? [] : {};
+          cur = cur[idx];
+        } else {
+          if (!cur[tk]) cur[tk] = nextIsNum ? [] : {};
+          cur = cur[tk];
+        }
+      }
+    }
+  }
+
+  // Event listeners
+  document.getElementById('btn-serialize').addEventListener('click', function() {
+    var d = buildFromForm();
+    var jsonStr = JSON.stringify(d, null, 2);
+    console.log(jsonStr);
+    alert('JSON gerado! Veja o console (F12) ou clique em "Baixar JSON".');
+  });
+
+  document.getElementById('btn-download').addEventListener('click', function() {
+    var d = buildFromForm();
+    var blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'calc-lancamento.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('calcForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('btn-serialize').click();
+  });
+
+  // Inicialização
+  renderProgramacaoSemanal();
+  renderVerbasExpresso();
+  renderFgtsSaldoSaque();
+})();
+</script>
+</body>
+</html>
